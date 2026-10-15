@@ -1,0 +1,39 @@
+CanvasApp:
+  Name: sewing_operatorv2test_358f6
+  AppVersion: 2023-11-17T07:57:23.0000000Z
+  Status: Ready
+  CreatedByClientVersion: 3.23105.18.0
+  MinClientVersion: 3.23105.18.0
+  Tags: '{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","publisherVersion":"3.23105.18","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","sienaVersion":"20231101T062028Z-3.23102.20.0","showStatusBar":"false"}'
+  IsCdsUpgraded: 0
+  GalleryItemId:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  BackgroundColor: RGBA(0,176,240,1)
+  DisplayName: Operator_V2 Test
+  Description:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  CommitMessage:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  Publisher:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  AuthorizationReferences: '[]'
+  ConnectionReferences: '{"17783d68-829b-4f43-b692-e140472a89c6":{"id":"/providers/microsoft.powerapps/apis/shared_sql","displayName":"SQL Server","iconUri":"https://connectoricons-prod.azureedge.net/releases/v1.0.1666/1.0.1666.3495/sql/icon.png","dataSources":["Barcode","Cuti","Defect","EmployeeNonLeave","Line","OutputBalancingPerJamView","OutputOperator","OutputQc","OutputQcEndline","OutputQcEndlinePerJamView","Proses","Ro","Posisi","Output","DefectView","OutputOperatorPerJamView","OutputBalancingView"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"sharedConnectionId":"5ef33db0-1eeb-46e2-a1ae-c59d48c0bf38","bypassConsent":false,"dataSets":{"com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2":{"dataSources":{"Barcode":{"tableName":"[dbo].[Barcode]"},"Cuti":{"tableName":"[dbo].[Cuti]"},"Defect":{"tableName":"[dbo].[Defect]"},"DefectView":{"tableName":"[dbo].[DefectView]"},"EmployeeNonLeave":{"tableName":"[dbo].[EmployeeNonLeave]"},"Line":{"tableName":"[dbo].[Line]"},"Output":{"tableName":"[dbo].[Output]"},"OutputBalancingPerJamView":{"tableName":"[dbo].[OutputBalancingPerJamView]"},"OutputBalancingView":{"tableName":"[dbo].[OutputBalancingView]"},"OutputOperator":{"tableName":"[dbo].[OutputOperator]"},"OutputOperatorPerJamView":{"tableName":"[dbo].[OutputOperatorPerJamView]"},"OutputQc":{"tableName":"[dbo].[OutputQc]"},"OutputQcEndline":{"tableName":"[dbo].[OutputQcEndline]"},"OutputQcEndlinePerJamView":{"tableName":"[dbo].[OutputQcEndlinePerJamView]"},"Posisi":{"tableName":"[dbo].[Posisi]"},"Proses":{"tableName":"[dbo].[Proses]"},"Ro":{"tableName":"[dbo].[Ro]"}}}},"apiTier":"Premium","actions":["providers/PowerPlatform.Governance/Operations/Read","providers/PowerPlatform.Governance/Operations/Write","providers/PowerPlatform.Governance/Operations/Delete"],"endpoints":["com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2"],"isCustomApiSolutionAware":false,"authenticationType":"sqlAuthentication"},"c12c0f89-beaf-4efe-b9c3-d56cc6b481eb":{"id":"/providers/microsoft.powerapps/apis/shared_endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e","displayName":"Endpoint","iconUri":"https://az787822.vo.msecnd.net/defaulticons/api-dedicated.png","dataSources":["MyAPI"],"dependencies":[],"dependents":[],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["GetDynamic"],"isCustomApiSolutionAware":false}}'
+  DatabaseReferences: '{}'
+  AppComponents: '[]'
+  AppComponentDependencies: '[]'
+  CanConsumeAppPass: 1
+  CanvasAppType: 0
+  BypassConsent: 0
+  AdminControlBypassConsent: 0
+  EmbeddedApp:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  IntroducedVersion: 1.0
+  CdsDependencies: '{"cdsdependencies":[]}'
+  IsCustomizable: 1
+  BackgroundImageUri: /canvasapps/sewing_operatorv2test_358f6/sewing_operatorv2test_358f6_BackgroundImageUri
+  DocumentUri: /canvasapps/sewing_operatorv2test_358f6/sewing_operatorv2test_358f6_DocumentUri.msapp

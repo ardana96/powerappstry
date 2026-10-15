@@ -1,0 +1,5 @@
+RootComponents:
+  RootComponent:
+    '@type': 300
+    '@schemaName': sewing_operatorv2test_358f6
+    '@behavior': 0

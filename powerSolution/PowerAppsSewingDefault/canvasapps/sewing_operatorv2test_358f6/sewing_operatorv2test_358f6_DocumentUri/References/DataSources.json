@@ -1,0 +1,546 @@
+{
+  "DataSources": [
+    {
+      "Type": "ServiceInfo",
+      "Name": "MyAPI",
+      "ServiceKind": "ConnectedWadl",
+      "WadlMetadata": {
+        "WadlXml": "<application xmlns:xml=\"http://www.w3.org/XML/1998/namespace\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:service=\"https://asia-001.azure-apim.net/apim/endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e\" xmlns:siena=\"http://schemas.microsoft.com/MicrosoftProjectSiena/WADL/2014/11\" siena:serviceId=\"MyAPI\" xmlns=\"http://wadl.dev.java.net/2009/02\">\r\n  <doc title=\"My API\" />\r\n  <grammars>\r\n    <jsonTypes targetNamespace=\"https://asia-001.azure-apim.net/apim/endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e\" xmlns=\"http://schemas.microsoft.com/MicrosoftProjectSiena/WADL/2014/11\">\r\n      <string name=\"GetDynamic_responses_200_def_apiVersion_def\" />\r\n      <integer name=\"GetDynamic_responses_200_def_statusCode_def\" />\r\n      <string name=\"GetDynamic_responses_200_def_message_def\" />\r\n      <string name=\"GetDynamic_responses_200_def_data_def_items_def\" />\r\n      <array type=\"string\" name=\"GetDynamic_responses_200_def_data_def\" />\r\n      <integer name=\"GetDynamic_responses_200_def_info_def_count_def\" />\r\n      <integer name=\"GetDynamic_responses_200_def_info_def_page_def\" />\r\n      <integer name=\"GetDynamic_responses_200_def_info_def_size_def\" />\r\n      <integer name=\"GetDynamic_responses_200_def_info_def_total_def\" />\r\n      <string name=\"GetDynamic_responses_200_def_info_def_order_def_LastModifiedUtc_def\" />\r\n      <object name=\"GetDynamic_responses_200_def_info_def_order_def\">\r\n        <property name=\"LastModifiedUtc\" type=\"string\" />\r\n      </object>\r\n      <object name=\"GetDynamic_responses_200_def_info_def\">\r\n        <property name=\"count\" type=\"integer\" />\r\n        <property name=\"page\" type=\"integer\" />\r\n        <property name=\"size\" type=\"integer\" />\r\n        <property name=\"total\" type=\"integer\" />\r\n        <property name=\"order\" typeRef=\"GetDynamic_responses_200_def_info_def_order_def\" />\r\n      </object>\r\n      <object name=\"GetDynamic_responses_200_def\">\r\n        <property name=\"apiVersion\" type=\"string\" />\r\n        <property name=\"statusCode\" type=\"integer\" />\r\n        <property name=\"message\" type=\"string\" />\r\n        <property name=\"data\" typeRef=\"GetDynamic_responses_200_def_data_def\" />\r\n        <property name=\"info\" typeRef=\"GetDynamic_responses_200_def_info_def\" />\r\n      </object>\r\n    </jsonTypes>\r\n  </grammars>\r\n  <resources siena:authenticationProviderHref=\"#PowerAppAuth\" base=\"https://asia-001.azure-apim.net/apim/endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e\">\r\n    <resource path=\"/{connectionId}/v{version}/cost-calculation-garments/dynamic\">\r\n      <param style=\"template\" name=\"connectionId\" type=\"xs:string\" required=\"true\" />\r\n      <param style=\"template\" name=\"version\" type=\"xs:int\" required=\"true\" default=\"1\" />\r\n      <method siena:requiresAuthentication=\"true\" name=\"GET\" id=\"GetDynamic\" actionName=\"GetDynamic\" siena:isDeprecated=\"false\">\r\n        <doc title=\"Get Ro Data&#xA;Get Ro Data\" />\r\n        <request>\r\n          <param style=\"query\" name=\"page\" type=\"xs:int\" default=\"1\" />\r\n          <param style=\"query\" name=\"size\" type=\"xs:int\" default=\"10000\" />\r\n          <param style=\"query\" name=\"order\" type=\"xs:string\" default=\"{}\" />\r\n          <param style=\"query\" name=\"select\" type=\"xs:string\" default=\"RO_Number\" />\r\n          <param style=\"query\" name=\"keyword\" type=\"xs:string\" />\r\n          <param style=\"query\" name=\"filter\" type=\"xs:string\" default=\"{&quot;IsApprovedKadivMD&quot; : true}\" />\r\n          <param style=\"query\" name=\"search\" type=\"xs:string\" default=\"[]\" />\r\n        </request>\r\n        <response>\r\n          <representation mediaType=\"application/json\" element=\"service:GetDynamic_responses_200_def\" />\r\n        </response>\r\n      </method>\r\n    </resource>\r\n  </resources>\r\n  <authenticationProviders xmlns=\"http://schemas.microsoft.com/MicrosoftProjectSiena/WADL/2014/11\">\r\n    <connectionProvider id=\"PowerAppAuth\" siena:connectionProviderId=\"shared_endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e\" />\r\n  </authenticationProviders>\r\n  <template xmlns=\"http://schemas.microsoft.com/MicrosoftProjectSiena/WADL/2014/11\">\r\n    <variable name=\"connectionId\">\r\n      <modifyParams style=\"template\" name=\"connectionId\" attribute=\"fixed\" />\r\n    </variable>\r\n  </template>\r\n</application>"
+      },
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_endpoint-5f50c9d27d8e34e921-5f80c58da3ecfba00e"
+    },
+    {
+      "Name": "ComboBoxSample",
+      "Schema": "*[Value1:s, Value2:n, Value3:n]",
+      "IsSampleData": true,
+      "IsWritable": false,
+      "Type": "StaticDataSourceInfo",
+      "OriginalSchema": "*[Value1:s, Value2:n, Value3:n]",
+      "Data": "[{\"Value1\":\"Item 1\",\"Value2\":1,\"Value3\":10},{\"Value1\":\"Item 2\",\"Value2\":2,\"Value3\":20},{\"Value1\":\"Item 3\",\"Value2\":3,\"Value3\":30},{\"Value1\":\"Item 4\",\"Value2\":4,\"Value3\":40},{\"Value1\":\"Item 5\",\"Value2\":5,\"Value3\":50},{\"Value1\":\"Item 6\",\"Value2\":6,\"Value3\":60},{\"Value1\":\"Item 7\",\"Value2\":7,\"Value3\":70},{\"Value1\":\"Item 8\",\"Value2\":8,\"Value3\":80},{\"Value1\":\"Item 9\",\"Value2\":9,\"Value3\":90},{\"Value1\":\"Item 10\",\"Value2\":10,\"Value3\":100},{\"Value1\":\"Item 11\",\"Value2\":11,\"Value3\":110},{\"Value1\":\"Item 12\",\"Value2\":12,\"Value3\":120},{\"Value1\":\"Item 13\",\"Value2\":13,\"Value3\":130},{\"Value1\":\"Item 14\",\"Value2\":14,\"Value3\":140},{\"Value1\":\"Item 15\",\"Value2\":15,\"Value3\":150}]",
+      "OriginalName": "ComboBoxSample",
+      "OrderedColumnNames": [
+        "Value1",
+        "Value2",
+        "Value3"
+      ]
+    },
+    {
+      "Name": "CustomGallerySample",
+      "Schema": "*[SampleHeading:s, SampleImage:i, SampleText:s]",
+      "IsSampleData": true,
+      "IsWritable": false,
+      "Type": "StaticDataSourceInfo",
+      "OriginalSchema": "*[SampleHeading:s, SampleImage:i, SampleText:s]",
+      "Data": "[{\"SampleHeading\":\"Lorem ipsum 1\",\"SampleImage\":\"/ctrllib/image/images/SampleImage.svg\",\"SampleText\":\"Lorem ipsum dolor sit amet, consectetur adipiscing elit.\"},{\"SampleHeading\":\"Lorem ipsum 2\",\"SampleImage\":\"/ctrllib/image/images/SampleImage.svg\",\"SampleText\":\"Suspendisse enim metus, tincidunt quis lobortis a, fringilla dignissim neque.\"},{\"SampleHeading\":\"Lorem ipsum 3\",\"SampleImage\":\"/ctrllib/image/images/SampleImage.svg\",\"SampleText\":\"Ut pharetra a dolor ac vehicula.\"},{\"SampleHeading\":\"Lorem ipsum 4\",\"SampleImage\":\"/ctrllib/image/images/SampleImage.svg\",\"SampleText\":\"Vestibulum dui felis, fringilla nec mi sed, tristique dictum nisi.\"}]",
+      "OriginalName": "CustomGallerySample",
+      "OrderedColumnNames": [
+        "SampleImage",
+        "SampleHeading",
+        "SampleText"
+      ]
+    },
+    {
+      "Name": "Ro",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Ro]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Ro]": "{\"name\":\"[dbo].[Ro]\",\"title\":\"[dbo].[Ro]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Name\",\"Target\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Name\":{\"title\":\"Name\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Target\":{\"title\":\"Target\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Id": "Id",
+        "Name": "Name",
+        "Target": "Target"
+      }
+    },
+    {
+      "Name": "DropDownSample",
+      "Schema": "*[Value:s]",
+      "IsSampleData": true,
+      "IsWritable": false,
+      "Type": "StaticDataSourceInfo",
+      "OriginalSchema": "*[Value:s]",
+      "Data": "[{\"Value\":\"1\"},{\"Value\":\"2\"},{\"Value\":\"3\"}]",
+      "OriginalName": "DropDownSample",
+      "OrderedColumnNames": [
+        "Value"
+      ]
+    },
+    {
+      "Name": "Proses",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Proses]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Proses]": "{\"name\":\"[dbo].[Proses]\",\"title\":\"[dbo].[Proses]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Name\",\"SMV\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Name\":{\"title\":\"Name\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"SMV\":{\"title\":\"SMV\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"round\",\"floor\",\"ceiling\",\"negate\",\"sum\",\"average\"]},\"type\":\"number\",\"format\":\"double\",\"minimum\":-1.7976931348623157e+308,\"maximum\":1.7976931348623157e+308,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Id": "Id",
+        "Name": "Name",
+        "SMV": "SMV"
+      }
+    },
+    {
+      "Name": "OutputQcEndlinePerJamView",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputQcEndlinePerJamView]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputQcEndlinePerJamView]": "{\"name\":\"[dbo].[OutputQcEndlinePerJamView]\",\"title\":\"[dbo].[OutputQcEndlinePerJamView]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"QC_ENDLINE\",\"Unit\",\"Line\",\"JAM\"],\"properties\":{\"QC_ENDLINE\":{\"title\":\"QC_ENDLINE\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"JAM\":{\"title\":\"JAM\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":20,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"QTY\":{\"title\":\"QTY\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "JAM": "JAM",
+        "Line": "Line",
+        "QC_ENDLINE": "QC_ENDLINE",
+        "QTY": "QTY",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "OutputQcEndline",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputQcEndline]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputQcEndline]": "{\"name\":\"[dbo].[OutputQcEndline]\",\"title\":\"[dbo].[OutputQcEndline]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Tanggal\",\"Jam\",\"Barcode\",\"Nama\",\"Line\",\"Unit\",\"RO\",\"Proses\",\"Target\",\"Output\",\"Reject\",\"PeriodTime\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Tanggal\":{\"title\":\"Tanggal\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"day\",\"month\",\"year\",\"date\",\"time\"]},\"type\":\"string\",\"format\":\"date\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Jam\":{\"title\":\"Jam\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"hour\",\"minute\",\"second\"]},\"type\":\"string\",\"format\":\"time\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"RO\":{\"title\":\"RO\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Proses\":{\"title\":\"Proses\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Target\":{\"title\":\"Target\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Output\":{\"title\":\"Output\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":0,\"maximum\":255,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Reject\":{\"title\":\"Reject\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":0,\"maximum\":255,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"PeriodTime\":{\"title\":\"PeriodTime\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":20,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Barcode": "Barcode",
+        "Id": "Id",
+        "Jam": "Jam",
+        "Line": "Line",
+        "Nama": "Nama",
+        "Output": "Output",
+        "PeriodTime": "PeriodTime",
+        "Proses": "Proses",
+        "Reject": "Reject",
+        "RO": "RO",
+        "Tanggal": "Tanggal",
+        "Target": "Target",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "OutputQc",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputQc]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputQc]": "{\"name\":\"[dbo].[OutputQc]\",\"title\":\"[dbo].[OutputQc]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Unit\",\"Line\"],\"properties\":{\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"TotalOutputQc\":{\"title\":\"TotalOutputQc\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Line": "Line",
+        "TotalOutputQc": "TotalOutputQc",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "OutputOperatorPerJamView",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputOperatorPerJamView]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-09-19T22:51:20.471Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputOperatorPerJamView]": "{\"name\":\"[dbo].[OutputOperatorPerJamView]\",\"title\":\"[dbo].[OutputOperatorPerJamView]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Barcode\",\"Unit\",\"Line\",\"JAM\"],\"properties\":{\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"JAM\":{\"title\":\"JAM\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":20,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"QTY\":{\"title\":\"QTY\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Barcode": "Barcode",
+        "JAM": "JAM",
+        "Line": "Line",
+        "Nama": "Nama",
+        "QTY": "QTY",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "OutputOperator",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputOperator]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-09-19T22:51:20.471Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputOperator]": "{\"name\":\"[dbo].[OutputOperator]\",\"title\":\"[dbo].[OutputOperator]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Barcode\",\"Unit\",\"Line\"],\"properties\":{\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Operator\":{\"title\":\"Operator\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"UnitFrom\":{\"title\":\"UnitFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineFrom\":{\"title\":\"LineFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"TotalOutput\":{\"title\":\"TotalOutput\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Barcode": "Barcode",
+        "Line": "Line",
+        "LineFrom": "LineFrom",
+        "Operator": "Operator",
+        "TotalOutput": "TotalOutput",
+        "Unit": "Unit",
+        "UnitFrom": "UnitFrom"
+      }
+    },
+    {
+      "Name": "OutputBalancingView",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputBalancingView]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-09-19T22:51:20.471Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputBalancingView]": "{\"name\":\"[dbo].[OutputBalancingView]\",\"title\":\"[dbo].[OutputBalancingView]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Barcode\",\"UnitTo\",\"LineTo\"],\"properties\":{\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Operator\":{\"title\":\"Operator\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"UnitFrom\":{\"title\":\"UnitFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineFrom\":{\"title\":\"LineFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"UnitTo\":{\"title\":\"UnitTo\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineTo\":{\"title\":\"LineTo\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"TotalOutput\":{\"title\":\"TotalOutput\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Barcode": "Barcode",
+        "LineFrom": "LineFrom",
+        "LineTo": "LineTo",
+        "Operator": "Operator",
+        "TotalOutput": "TotalOutput",
+        "UnitFrom": "UnitFrom",
+        "UnitTo": "UnitTo"
+      }
+    },
+    {
+      "Name": "OutputBalancingPerJamView",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[OutputBalancingPerJamView]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[OutputBalancingPerJamView]": "{\"name\":\"[dbo].[OutputBalancingPerJamView]\",\"title\":\"[dbo].[OutputBalancingPerJamView]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"JAM\",\"Barcode\",\"UnitTo\",\"LineTo\"],\"properties\":{\"JAM\":{\"title\":\"JAM\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":20,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Operator\":{\"title\":\"Operator\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"UnitFrom\":{\"title\":\"UnitFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineFrom\":{\"title\":\"LineFrom\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"UnitTo\":{\"title\":\"UnitTo\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineTo\":{\"title\":\"LineTo\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"TotalOutput\":{\"title\":\"TotalOutput\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Barcode": "Barcode",
+        "JAM": "JAM",
+        "LineFrom": "LineFrom",
+        "LineTo": "LineTo",
+        "Operator": "Operator",
+        "TotalOutput": "TotalOutput",
+        "UnitFrom": "UnitFrom",
+        "UnitTo": "UnitTo"
+      }
+    },
+    {
+      "Name": "Output",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Output]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Output]": "{\"name\":\"[dbo].[Output]\",\"title\":\"[dbo].[Output]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Tanggal\",\"Jam\",\"Barcode\",\"Nama\",\"Line\",\"Unit\",\"RO\",\"Output\",\"Reject\",\"PeriodTime\",\"IsBalancing\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Tanggal\":{\"title\":\"Tanggal\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"day\",\"month\",\"year\",\"date\",\"time\"]},\"type\":\"string\",\"format\":\"date\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Jam\":{\"title\":\"Jam\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"hour\",\"minute\",\"second\"]},\"type\":\"string\",\"format\":\"time\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"RO\":{\"title\":\"RO\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Proses\":{\"title\":\"Proses\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Output\":{\"title\":\"Output\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":0,\"maximum\":255,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"OutputGosok\":{\"title\":\"OutputGosok\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Defect\":{\"title\":\"Defect\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Position\":{\"title\":\"Position\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Reject\":{\"title\":\"Reject\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":0,\"maximum\":255,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"PeriodTime\":{\"title\":\"PeriodTime\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":20,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"IsBalancing\":{\"title\":\"IsBalancing\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":0,\"maximum\":255,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"StartActive\":{\"title\":\"StartActive\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"hour\",\"minute\",\"second\"]},\"type\":\"string\",\"format\":\"time\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Duration\":{\"title\":\"Duration\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":11,\"x-ms-permission\":\"read-only\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Barcode": "Barcode",
+        "Defect": "Defect",
+        "Duration": "Duration",
+        "Id": "Id",
+        "IsBalancing": "IsBalancing",
+        "Jam": "Jam",
+        "Line": "Line",
+        "Nama": "Nama",
+        "Output": "Output",
+        "OutputGosok": "OutputGosok",
+        "PeriodTime": "PeriodTime",
+        "Position": "Position",
+        "Proses": "Proses",
+        "Reject": "Reject",
+        "RO": "RO",
+        "StartActive": "StartActive",
+        "Tanggal": "Tanggal",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "Line",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Line]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Line]": "{\"name\":\"[dbo].[Line]\",\"title\":\"[dbo].[Line]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"LineName\",\"Unit\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"LineName\":{\"title\":\"LineName\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Id": "Id",
+        "LineName": "LineName",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "EmployeeNonLeave",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[EmployeeNonLeave]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[EmployeeNonLeave]": "{\"name\":\"[dbo].[EmployeeNonLeave]\",\"title\":\"[dbo].[EmployeeNonLeave]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Barcode\",\"Nama\",\"Unit\",\"Line\"],\"properties\":{\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Barcode": "Barcode",
+        "Line": "Line",
+        "Nama": "Nama",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "Defect",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Defect]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Defect]": "{\"name\":\"[dbo].[Defect]\",\"title\":\"[dbo].[Defect]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Defect\":{\"title\":\"Defect\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Defect": "Defect",
+        "Id": "Id"
+      }
+    },
+    {
+      "Name": "Cuti",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Cuti]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Cuti]": "{\"name\":\"[dbo].[Cuti]\",\"title\":\"[dbo].[Cuti]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Nama\",\"Tanggal\",\"Unit\",\"Line\",\"Barcode\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Tanggal\":{\"title\":\"Tanggal\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"day\",\"month\",\"year\",\"date\",\"time\"]},\"type\":\"string\",\"format\":\"date\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Barcode": "Barcode",
+        "Id": "Id",
+        "Line": "Line",
+        "Nama": "Nama",
+        "Tanggal": "Tanggal",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "Barcode",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Barcode]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Barcode]": "{\"name\":\"[dbo].[Barcode]\",\"title\":\"[dbo].[Barcode]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Barcode\",\"Nama\",\"Line\",\"Unit\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Barcode\":{\"title\":\"Barcode\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Nama\":{\"title\":\"Nama\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":256,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":64,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Barcode": "Barcode",
+        "Id": "Id",
+        "Line": "Line",
+        "Nama": "Nama",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "Posisi",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[Posisi]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-08-21T17:01:07.552Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[Posisi]": "{\"name\":\"[dbo].[Posisi]\",\"title\":\"[dbo].[Posisi]\",\"x-ms-permission\":\"read-write\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Id\",\"Posisi\"],\"properties\":{\"Id\":{\"title\":\"Id\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":128,\"x-ms-keyOrder\":1,\"x-ms-keyType\":\"primary\",\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Posisi\":{\"title\":\"Posisi\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-write\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "Id": "Id",
+        "Posisi": "Posisi"
+      }
+    },
+    {
+      "Name": "DefectView",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ConnectedDataSourceInfo",
+      "DatasetName": "com-danliris-powerapps-sqlserver.database.windows.net,com-danliris-db-powerapps-v2",
+      "TableName": "[dbo].[DefectView]",
+      "ApiId": "/providers/microsoft.powerapps/apis/shared_sql",
+      "EncodeDataset": false,
+      "CdpRevision": {
+        "RevisionNumber": 2,
+        "BaseUrl": "/v2",
+        "LastChangedTimeString": "2023-09-19T22:51:20.471Z"
+      },
+      "DataEntityMetadataJson": {
+        "[dbo].[DefectView]": "{\"name\":\"[dbo].[DefectView]\",\"title\":\"[dbo].[DefectView]\",\"x-ms-permission\":\"read-only\",\"x-ms-capabilities\":{\"sortRestrictions\":{\"sortable\":true},\"filterRestrictions\":{\"filterable\":true},\"selectRestrictions\":{\"selectable\":true},\"filterFunctionSupport\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"now\",\"not\",\"and\",\"or\",\"day\",\"month\",\"year\",\"hour\",\"minute\",\"second\",\"date\",\"time\",\"totaloffsetminutes\",\"totalseconds\",\"round\",\"floor\",\"ceiling\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\",\"sum\",\"min\",\"max\",\"average\",\"countdistinct\",\"null\"]},\"schema\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"Unit\",\"Line\"],\"properties\":{\"Unit\":{\"title\":\"Unit\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Line\":{\"title\":\"Line\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":10,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Jenis_x0020_Defect\":{\"title\":\"Jenis Defect\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Posisi\":{\"title\":\"Posisi\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"contains\",\"startswith\",\"endswith\",\"length\",\"indexof\",\"replace\",\"substring\",\"substringof\",\"tolower\",\"toupper\",\"trim\",\"concat\"]},\"type\":\"string\",\"maxLength\":250,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"},\"Jumlah\":{\"title\":\"Jumlah\",\"x-ms-capabilities\":{\"filterFunctions\":[\"lt\",\"le\",\"eq\",\"ne\",\"gt\",\"ge\",\"min\",\"max\",\"countdistinct\",\"add\",\"sub\",\"mul\",\"div\",\"mod\",\"negate\",\"sum\",\"average\"]},\"type\":\"integer\",\"format\":\"int32\",\"minimum\":-2147483648,\"maximum\":2147483647,\"x-ms-permission\":\"read-write\",\"x-ms-sort\":\"none\"}}},\"x-ms-permission\":\"read-only\"}}"
+      },
+      "ConnectedDataSourceInfoNameMapping": {
+        "57dfb1b5-7d79-4046-a4da-fd831d5befe1-KeyId": "KeyId",
+        "Jenis_x0020_Defect": "Jenis Defect",
+        "Jumlah": "Jumlah",
+        "Line": "Line",
+        "Posisi": "Posisi",
+        "Unit": "Unit"
+      }
+    },
+    {
+      "Name": "HeaderCuti",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    },
+    {
+      "Name": "HeaderDefect",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    },
+    {
+      "Name": "HeaderPosisi",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    },
+    {
+      "Name": "HeaderBarcode",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    },
+    {
+      "Name": "RoNumber",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    },
+    {
+      "Name": "HeaderRo",
+      "IsSampleData": false,
+      "IsWritable": true,
+      "Type": "CollectionDataSourceInfo",
+      "IsComponentScoped": false
+    }
+  ]
+}
