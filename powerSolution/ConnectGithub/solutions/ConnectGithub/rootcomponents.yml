@@ -1,0 +1,8 @@
+RootComponents:
+  RootComponent:
+  - '@type': 300
+    '@schemaName': sewing_cobatest_8f361
+    '@behavior': 0
+  - '@type': 300
+    '@schemaName': sewing_testapss_c01f8
+    '@behavior': 0

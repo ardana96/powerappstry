@@ -1,0 +1,41 @@
+CanvasApp:
+  Name: sewing_cobatest_8f361
+  AppVersion: 2026-10-09T01:04:35.0000000Z
+  Status: Ready
+  CreatedByClientVersion: 3.26094.8.0
+  MinClientVersion: 3.26094.8.0
+  Tags: '{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26094.8","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","offlineLargeFilesSupport":"false","m365CopilotSettingValue":"0"}'
+  IsCdsUpgraded: 0
+  GalleryItemId:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  BackgroundColor: RGBA(0,176,240,1)
+  DisplayName: CobaTest
+  Description:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  CommitMessage:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  Publisher:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  AuthorizationReferences: '[]'
+  ConnectionReferences: '{}'
+  DatabaseReferences: '{}'
+  AppComponents: '[]'
+  AppComponentDependencies: '[]'
+  CanConsumeAppPass: 1
+  CanvasAppType: 0
+  BypassConsent: 0
+  AdminControlBypassConsent: 0
+  EmbeddedApp:
+    '@xsi:nil': true
+    '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  IntroducedVersion: 1.0
+  CdsDependencies: '{"cdsdependencies":[]}'
+  IsCustomizable: 1
+  BackgroundImageUri: /canvasapps/sewing_cobatest_8f361/sewing_cobatest_8f361_BackgroundImageUri
+  DocumentUri: /canvasapps/sewing_cobatest_8f361/sewing_cobatest_8f361_DocumentUri.msapp
+  AdditionalUris:
+    AdditionalUri: /canvasapps/sewing_cobatest_8f361/sewing_cobatest_8f361_AdditionalUris0_identity.json
