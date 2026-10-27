@@ -113,9 +113,9 @@
   "EnableInstrumentation": false,
   "ControlCount": {
     "screen": 1,
-    "label": 1,
+    "label": 3,
     "text": 1
   },
-  "DeserializationLoadTime": 0.6469867,
-  "AnalysisLoadTime": 0.1253999
+  "DeserializationLoadTime": 0.7759403,
+  "AnalysisLoadTime": 0.1398171
 }
