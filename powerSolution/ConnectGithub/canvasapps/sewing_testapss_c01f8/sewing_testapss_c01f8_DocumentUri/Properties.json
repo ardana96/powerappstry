@@ -104,13 +104,17 @@
   "DocumentType": "App",
   "AppCreationSource": "AppFromScratch",
   "AppDescription": "",
-  "ManualOfflineProfileId": null,
+  "ManualOfflineProfileId": "",
   "DefaultConnectedDataSourceMaxGetRowsCount": 500,
   "ContainsThirdPartyPcfControls": false,
   "ParserErrorCount": 0,
   "BindingErrorCount": 0,
   "ConnectionString": "",
   "EnableInstrumentation": false,
-  "ControlCount": {},
-  "AnalysisLoadTime": 0.1068292
+  "ControlCount": {
+    "screen": 1,
+    "label": 1
+  },
+  "DeserializationLoadTime": 0.8022144,
+  "AnalysisLoadTime": 0.1368777
 }
