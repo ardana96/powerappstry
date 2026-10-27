@@ -1,10 +1,10 @@
 CanvasApp:
   Name: sewing_cobatest_8f361
-  AppVersion: 2026-10-09T01:04:35.0000000Z
+  AppVersion: 2026-10-26T06:48:47.0000000Z
   Status: Ready
-  CreatedByClientVersion: 3.26094.8.0
-  MinClientVersion: 3.26094.8.0
-  Tags: '{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26094.8","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","offlineLargeFilesSupport":"false","m365CopilotSettingValue":"0"}'
+  CreatedByClientVersion: 3.26102.13.0
+  MinClientVersion: 3.26102.13.0
+  Tags: '{"primaryDeviceWidth":"640","primaryDeviceHeight":"1136","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Phone","showStatusBar":"false","publisherVersion":"3.26102.13","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","offlineLargeFilesSupport":"false","m365CopilotSettingValue":"0"}'
   IsCdsUpgraded: 0
   GalleryItemId:
     '@xsi:nil': true
