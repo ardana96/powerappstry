@@ -1,0 +1,9 @@
+SolutionComponents:
+  Component:
+  - '@path': /connectionreferences/sewing_sharedcommondataserviceforapps_84281
+  - '@path': /connectionreferences/sewing_sharedexcelonlinebusiness_a1429
+  - '@path': /connectionreferences/sewing_sharedoffice365_33a0c
+  - '@path': /connectionreferences/sewing_sharedtelegrambotip_bed27
+  - '@path': /modernflows/13cf9199-cfd1-f111-b618-7ced8de4b38e
+  - '@path': /modernflows/14cf9199-cfd1-f111-b618-7ced8de4b38e
+  - '@path': /publishers/IT

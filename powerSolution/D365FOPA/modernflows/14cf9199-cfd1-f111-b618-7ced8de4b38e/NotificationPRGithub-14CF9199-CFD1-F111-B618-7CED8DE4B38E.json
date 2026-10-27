@@ -1,0 +1,248 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_excelonlinebusiness": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "sewing_sharedexcelonlinebusiness_a1429"
+        },
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        }
+      },
+      "shared_office365-1": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "sewing_sharedoffice365_33a0c"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_telegrambotip": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "sewing_sharedtelegrambotip_bed27"
+        },
+        "api": {
+          "name": "shared_telegrambotip"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 15,
+            "startTime": "2026-10-14T12:00:00Z",
+            "timeZone": "SE Asia Standard Time"
+          },
+          "evaluatedRecurrence": {
+            "frequency": "Minute",
+            "interval": 15,
+            "startTime": "2026-10-14T12:00:00Z",
+            "timeZone": "SE Asia Standard Time"
+          },
+          "type": "Recurrence",
+          "conditions": [
+            {
+              "expression": "@and(     greaterOrEquals(         int(formatDateTime(             convertTimeZone(utcNow(), 'UTC', 'SE Asia Standard Time'),             'HHmm'         )),         700     ),     less(         int(formatDateTime(             convertTimeZone(utcNow(), 'UTC', 'SE Asia Standard Time'),             'HHmm'         )),         1900     ) )"
+            }
+          ]
+        }
+      },
+      "actions": {
+        "List_rows_present_in_a_table": {
+          "runAfter": {},
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "source": "groups/057709f4-d956-4463-9d8f-c9d359e69e61",
+              "drive": "b!xqPzRGV_jUqNAIeDrKCQlYDGRvJiZoNIkHaJSdz4hqEa2TMISE5kSJMsgu6DSiyc",
+              "file": "/Data Divisi IT/Divisi IT Danliris Grup/MONITORING PR & MERGE/MONITORING MERGE PR - DL GROUP.xlsx",
+              "table": "{94BC00E1-0907-46EA-A25B-14CCAD12F95C}",
+              "$skip": 2
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "connectionName": "shared_excelonlinebusiness",
+              "operationId": "GetItems"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Filter_array": {
+          "runAfter": {
+            "List_rows_present_in_a_table": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('List_rows_present_in_a_table')?['body/value']",
+            "where": "@and(\r\n    not(empty(item()?['Link PR'])),\r\n    not(empty(item()?['Tgl Merge'])),\r\n    not(empty(item()?['Jam Merge'])),\r\n    empty(item()?['Status'])\r\n)"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Create_HTML_table": {
+              "type": "Table",
+              "inputs": {
+                "from": "@body('Filter_array_1')",
+                "format": "HTML",
+                "columns": [
+                  {
+                    "header": "Nama PR",
+                    "value": "@item()?['Nama PR']"
+                  },
+                  {
+                    "header": "Link PR",
+                    "value": "@item()?['Link PR']"
+                  },
+                  {
+                    "header": "Nama Dev",
+                    "value": "@item()?['DEV']"
+                  },
+                  {
+                    "header": "Tanggal",
+                    "value": "@formatDateTime(\r\n    addDays(\r\n        '1899-12-30',\r\n        int(item()?['Tgl Merge'])\r\n    ),\r\n    'dd/MM/yyyy'\r\n)"
+                  },
+                  {
+                    "header": "Jam Merge",
+                    "value": "@formatDateTime(\r\n    addSeconds(\r\n        '1899-12-30T00:00:00',\r\n        int(\r\n            formatNumber(\r\n                mul(\r\n                    float(item()?['Jam Merge']),\r\n                    86400\r\n                ),\r\n                '0',\r\n                'en-US'\r\n            )\r\n        )\r\n    ),\r\n    'HH:mm'\r\n)"
+                  }
+                ]
+              }
+            },
+            "Send_an_email_(V2)": {
+              "runAfter": {
+                "Create_HTML_table": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "ardanagama@gmail.com",
+                  "emailMessage/Subject": "Belum Di Merge",
+                  "emailMessage/Body": "<p class=\"editor-paragraph\">@{body('Create_HTML_table')}</p>",
+                  "emailMessage/From": "ardana.prasetyo@danliris.com",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365-1",
+                  "operationId": "SendEmailV2"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_Message": {
+              "runAfter": {
+                "Apply_to_each": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "token": "8745942399:AAEM-JVh5pSGzWuz6L6t4_qR3s-QzyHKSFQ",
+                  "body/chat_id": "1616136343",
+                  "body/text": "@variables('PesanTelegram')",
+                  "body/parse_mode": "HTML"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_telegrambotip",
+                  "connectionName": "shared_telegrambotip",
+                  "operationId": "SendMessage"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Apply_to_each": {
+              "foreach": "@body('Filter_array_1')",
+              "actions": {
+                "Append_to_string_variable": {
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "PesanTelegram",
+                    "value": "\n<b>Nama PR:</b> @{item()?['Nama PR']}\n<b>Developer:</b> @{item()?['Dev']}\n<b>Tanggal:</b> @{formatDateTime(\r\n    addDays(\r\n        '1899-12-30',\r\n        int(item()?['Tgl Merge'])\r\n    ),\r\n    'dd/MM/yyyy'\r\n)}\n<b>Jam merge:</b> @{formatDateTime(\r\n    addSeconds(\r\n        '1899-12-30T00:00:00',\r\n        int(\r\n            formatNumber(\r\n                mul(\r\n                    float(item()?['Jam Merge']),\r\n                    86400\r\n                ),\r\n                '0',\r\n                'en-US'\r\n            )\r\n        )\r\n    ),\r\n    'HH:mm'\r\n)}\n-----------------------------------------------------------------"
+                  }
+                }
+              },
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Initialize_variable": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {}
+          },
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Filter_array_1'))",
+                  0
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        },
+        "Filter_array_1": {
+          "runAfter": {
+            "Filter_array": [
+              "Succeeded"
+            ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Filter_array')",
+            "where": "@lessOrEquals(\r\n    ticks(\r\n        addSeconds(\r\n            addDays(\r\n                '1899-12-30T00:00:00',\r\n                int(item()?['Tgl Merge'])\r\n            ),\r\n            int(\r\n                formatNumber(\r\n                    mul(\r\n                        float(item()?['Jam Merge']),\r\n                        86400\r\n                    ),\r\n                    '0',\r\n                    'en-US'\r\n                )\r\n            )\r\n        )\r\n    ),\r\n    ticks(\r\n        addMinutes(\r\n            convertTimeZone(\r\n                utcNow(),\r\n                'UTC',\r\n                'SE Asia Standard Time'\r\n            ),\r\n            20\r\n        )\r\n    )\r\n)"
+          }
+        },
+        "Initialize_variable": {
+          "runAfter": {
+            "Filter_array_1": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "PesanTelegram",
+                "type": "string",
+                "value": "🔔 <b>NOTIFIKASI PR MERGE</b>"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

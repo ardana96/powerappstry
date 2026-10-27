@@ -1,0 +1,17 @@
+ImportExportXml:
+  '@version': 9.2.26101.171
+  '@SolutionPackageVersion': 9.2
+  '@languagecode': 1033
+  '@generatedBy': CrmLive
+  '@xmlns:xsi': http://www.w3.org/2001/XMLSchema-instance
+  SolutionManifest:
+    UniqueName: D365FOPA
+    LocalizedNames:
+      LocalizedName:
+        '@description': D365 FO PA
+        '@languagecode': 1033
+    Descriptions: 
+    Version: 1.0.0.0
+    Managed: 0
+    Publisher:
+      UniqueName: IT

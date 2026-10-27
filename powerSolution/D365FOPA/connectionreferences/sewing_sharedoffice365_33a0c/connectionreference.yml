@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': sewing_sharedoffice365_33a0c
+  connectionreferencedisplayname: Office 365 Outlook D365FOPA-33a0c
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_office365
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1

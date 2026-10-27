@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': sewing_sharedtelegrambotip_bed27
+  connectionreferencedisplayname: Telegram Bot (Independent Publisher) D365FOPA-bed27
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_telegrambotip
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1

@@ -1,0 +1,8 @@
+RootComponents:
+  RootComponent:
+  - '@type': 29
+    '@id': '{13cf9199-cfd1-f111-b618-7ced8de4b38e}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{14cf9199-cfd1-f111-b618-7ced8de4b38e}'
+    '@behavior': 0

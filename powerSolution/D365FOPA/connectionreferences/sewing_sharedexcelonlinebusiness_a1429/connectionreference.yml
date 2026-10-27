@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': sewing_sharedexcelonlinebusiness_a1429
+  connectionreferencedisplayname: Excel Online (Business) D365FOPA-a1429
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1

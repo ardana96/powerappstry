@@ -1,0 +1,8 @@
+connectionreference:
+  '@connectionreferencelogicalname': sewing_sharedcommondataserviceforapps_84281
+  connectionreferencedisplayname: Microsoft Dataverse D365FOPA-84281
+  connectorid: /providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps
+  iscustomizable: 1
+  promptingbehavior: 0
+  statecode: 0
+  statuscode: 1
