@@ -1,0 +1,5 @@
+RootComponents:
+  RootComponent:
+    '@type': 300
+    '@schemaName': sewing_apptesting_d87c4
+    '@behavior': 0
