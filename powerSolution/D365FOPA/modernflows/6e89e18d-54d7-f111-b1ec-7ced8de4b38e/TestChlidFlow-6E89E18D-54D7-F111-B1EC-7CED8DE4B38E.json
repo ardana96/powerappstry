@@ -1,0 +1,106 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_telegrambotip": {
+        "api": {
+          "name": "shared_telegrambotip"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "sewing_sharedtelegrambotip_bed27"
+        },
+        "runtimeSource": "embedded"
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Send_Message": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "token": "8745942399:AAEM-JVh5pSGzWuz6L6t4_qR3s-QzyHKSFQ",
+              "body/chat_id": "1616136343",
+              "body/text": "halloo.. test berhasil",
+              "body/parse_mode": "HTML"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_telegrambotip",
+              "operationId": "SendMessage",
+              "connectionName": "shared_telegrambotip"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e0107673-6897-4718-8d3e-d742e4be1b16"
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "Status",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "status": "Okeee"
+            }
+          },
+          "runAfter": {
+            "Send_Message": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Run_a_Child_Flow": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "1f552745-5cd7-f111-b1ec-7ced8de4b38e"
+            }
+          },
+          "runAfter": {
+            "Respond_to_a_Power_App_or_flow": [
+              "SUCCEEDED"
+            ]
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

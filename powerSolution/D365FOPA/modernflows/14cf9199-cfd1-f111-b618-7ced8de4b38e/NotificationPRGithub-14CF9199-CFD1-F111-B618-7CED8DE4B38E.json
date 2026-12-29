@@ -2,31 +2,31 @@
   "properties": {
     "connectionReferences": {
       "shared_excelonlinebusiness": {
-        "runtimeSource": "embedded",
+        "api": {
+          "name": "shared_excelonlinebusiness"
+        },
         "connection": {
           "connectionReferenceLogicalName": "sewing_sharedexcelonlinebusiness_a1429"
         },
-        "api": {
-          "name": "shared_excelonlinebusiness"
-        }
+        "runtimeSource": "embedded"
       },
       "shared_office365-1": {
-        "runtimeSource": "embedded",
+        "api": {
+          "name": "shared_office365"
+        },
         "connection": {
           "connectionReferenceLogicalName": "sewing_sharedoffice365_33a0c"
         },
-        "api": {
-          "name": "shared_office365"
-        }
+        "runtimeSource": "embedded"
       },
       "shared_telegrambotip": {
-        "runtimeSource": "embedded",
+        "api": {
+          "name": "shared_telegrambotip"
+        },
         "connection": {
           "connectionReferenceLogicalName": "sewing_sharedtelegrambotip_bed27"
         },
-        "api": {
-          "name": "shared_telegrambotip"
-        }
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
@@ -44,59 +44,72 @@
       },
       "triggers": {
         "Recurrence": {
+          "type": "Recurrence",
           "recurrence": {
             "frequency": "Minute",
             "interval": 15,
-            "startTime": "2026-10-14T12:00:00Z",
-            "timeZone": "SE Asia Standard Time"
+            "timeZone": "SE Asia Standard Time",
+            "startTime": "2026-10-14T12:00:00Z"
           },
-          "evaluatedRecurrence": {
-            "frequency": "Minute",
-            "interval": 15,
-            "startTime": "2026-10-14T12:00:00Z",
-            "timeZone": "SE Asia Standard Time"
-          },
-          "type": "Recurrence",
           "conditions": [
             {
               "expression": "@and(     greaterOrEquals(         int(formatDateTime(             convertTimeZone(utcNow(), 'UTC', 'SE Asia Standard Time'),             'HHmm'         )),         700     ),     less(         int(formatDateTime(             convertTimeZone(utcNow(), 'UTC', 'SE Asia Standard Time'),             'HHmm'         )),         1900     ) )"
             }
-          ]
+          ],
+          "metadata": {
+            "operationMetadataId": "293b4cad-c264-4684-b999-d5773b40e5b2"
+          }
         }
       },
       "actions": {
         "List_rows_present_in_a_table": {
-          "runAfter": {},
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
               "source": "groups/057709f4-d956-4463-9d8f-c9d359e69e61",
               "drive": "b!xqPzRGV_jUqNAIeDrKCQlYDGRvJiZoNIkHaJSdz4hqEa2TMISE5kSJMsgu6DSiyc",
               "file": "/Data Divisi IT/Divisi IT Danliris Grup/MONITORING PR & MERGE/MONITORING MERGE PR - DL GROUP.xlsx",
-              "table": "{94BC00E1-0907-46EA-A25B-14CCAD12F95C}",
-              "$skip": 2
+              "table": "{7E2451E6-A10D-406F-8642-25BAFA0AB884}"
             },
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
-              "connectionName": "shared_excelonlinebusiness",
-              "operationId": "GetItems"
-            },
-            "authentication": "@parameters('$authentication')"
+              "operationId": "GetItems",
+              "connectionName": "shared_excelonlinebusiness"
+            }
+          },
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "6b825629-de61-45b0-95bf-7395284a152d",
+            "tableId": "{7E2451E6-A10D-406F-8642-25BAFA0AB884}"
           }
         },
         "Filter_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('List_rows_present_in_a_table')?['body/value']",
+            "where": "@and(\r\n    not(empty(item()?['Link PR'])),\r\n    not(empty(item()?['Tgl Merge'])),\r\n    not(empty(item()?['Jam Merge'])),\r\n    empty(item()?['Status'])\r\n)"
+          },
           "runAfter": {
             "List_rows_present_in_a_table": [
               "Succeeded"
             ]
           },
-          "type": "Query",
-          "inputs": {
-            "from": "@outputs('List_rows_present_in_a_table')?['body/value']",
-            "where": "@and(\r\n    not(empty(item()?['Link PR'])),\r\n    not(empty(item()?['Tgl Merge'])),\r\n    not(empty(item()?['Jam Merge'])),\r\n    empty(item()?['Status'])\r\n)"
+          "metadata": {
+            "operationMetadataId": "821c0356-8a26-416f-8021-3d2f4fc97572"
           }
         },
         "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@length(body('Filter_array_1'))",
+                  0
+                ]
+              }
+            ]
+          },
           "actions": {
             "Create_HTML_table": {
               "type": "Table",
@@ -125,14 +138,12 @@
                     "value": "@formatDateTime(\r\n    addSeconds(\r\n        '1899-12-30T00:00:00',\r\n        int(\r\n            formatNumber(\r\n                mul(\r\n                    float(item()?['Jam Merge']),\r\n                    86400\r\n                ),\r\n                '0',\r\n                'en-US'\r\n            )\r\n        )\r\n    ),\r\n    'HH:mm'\r\n)"
                   }
                 ]
+              },
+              "metadata": {
+                "operationMetadataId": "dc2f011e-bf5a-4082-9adb-137a6f992c91"
               }
             },
             "Send_an_email_(V2)": {
-              "runAfter": {
-                "Create_HTML_table": [
-                  "Succeeded"
-                ]
-              },
               "type": "OpenApiConnection",
               "inputs": {
                 "parameters": {
@@ -144,18 +155,20 @@
                 },
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
-                  "connectionName": "shared_office365-1",
-                  "operationId": "SendEmailV2"
-                },
-                "authentication": "@parameters('$authentication')"
-              }
-            },
-            "Send_Message": {
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_office365-1"
+                }
+              },
               "runAfter": {
-                "Apply_to_each": [
+                "Create_HTML_table": [
                   "Succeeded"
                 ]
               },
+              "metadata": {
+                "operationMetadataId": "bbd95c4d-351e-4dc7-8c9f-1f98390eb157"
+              }
+            },
+            "Send_Message": {
               "type": "OpenApiConnection",
               "inputs": {
                 "parameters": {
@@ -166,13 +179,21 @@
                 },
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_telegrambotip",
-                  "connectionName": "shared_telegrambotip",
-                  "operationId": "SendMessage"
-                },
-                "authentication": "@parameters('$authentication')"
+                  "operationId": "SendMessage",
+                  "connectionName": "shared_telegrambotip"
+                }
+              },
+              "runAfter": {
+                "Apply_to_each": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "e0107673-6897-4718-8d3e-d742e4be1b16"
               }
             },
             "Apply_to_each": {
+              "type": "Foreach",
               "foreach": "@body('Filter_array_1')",
               "actions": {
                 "Append_to_string_variable": {
@@ -180,6 +201,9 @@
                   "inputs": {
                     "name": "PesanTelegram",
                     "value": "\n<b>Nama PR:</b> @{item()?['Nama PR']}\n<b>Developer:</b> @{item()?['Dev']}\n<b>Tanggal:</b> @{formatDateTime(\r\n    addDays(\r\n        '1899-12-30',\r\n        int(item()?['Tgl Merge'])\r\n    ),\r\n    'dd/MM/yyyy'\r\n)}\n<b>Jam merge:</b> @{formatDateTime(\r\n    addSeconds(\r\n        '1899-12-30T00:00:00',\r\n        int(\r\n            formatNumber(\r\n                mul(\r\n                    float(item()?['Jam Merge']),\r\n                    86400\r\n                ),\r\n                '0',\r\n                'en-US'\r\n            )\r\n        )\r\n    ),\r\n    'HH:mm'\r\n)}\n-----------------------------------------------------------------"
+                  },
+                  "metadata": {
+                    "operationMetadataId": "ab4abbc2-d31b-4863-921c-bc143f21b1ed"
                   }
                 }
               },
@@ -188,47 +212,39 @@
                   "Succeeded"
                 ]
               },
-              "type": "Foreach"
+              "metadata": {
+                "operationMetadataId": "9b99ab4f-4af7-4406-b4d9-5e358be40b54"
+              }
             }
+          },
+          "else": {
+            "actions": {}
           },
           "runAfter": {
             "Initialize_variable": [
               "Succeeded"
             ]
           },
-          "else": {
-            "actions": {}
-          },
-          "expression": {
-            "and": [
-              {
-                "greater": [
-                  "@length(body('Filter_array_1'))",
-                  0
-                ]
-              }
-            ]
-          },
-          "type": "If"
+          "metadata": {
+            "operationMetadataId": "bd3bb190-e9a3-4c04-b2b7-5a5bc5b6d758"
+          }
         },
         "Filter_array_1": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Filter_array')",
+            "where": "@lessOrEquals(\r\n    ticks(\r\n        addSeconds(\r\n            addDays(\r\n                '1899-12-30T00:00:00',\r\n                int(item()?['Tgl Merge'])\r\n            ),\r\n            int(\r\n                formatNumber(\r\n                    mul(\r\n                        float(item()?['Jam Merge']),\r\n                        86400\r\n                    ),\r\n                    '0',\r\n                    'en-US'\r\n                )\r\n            )\r\n        )\r\n    ),\r\n    ticks(\r\n        addMinutes(\r\n            convertTimeZone(\r\n                utcNow(),\r\n                'UTC',\r\n                'SE Asia Standard Time'\r\n            ),\r\n            20\r\n        )\r\n    )\r\n)"
+          },
           "runAfter": {
             "Filter_array": [
               "Succeeded"
             ]
           },
-          "type": "Query",
-          "inputs": {
-            "from": "@body('Filter_array')",
-            "where": "@lessOrEquals(\r\n    ticks(\r\n        addSeconds(\r\n            addDays(\r\n                '1899-12-30T00:00:00',\r\n                int(item()?['Tgl Merge'])\r\n            ),\r\n            int(\r\n                formatNumber(\r\n                    mul(\r\n                        float(item()?['Jam Merge']),\r\n                        86400\r\n                    ),\r\n                    '0',\r\n                    'en-US'\r\n                )\r\n            )\r\n        )\r\n    ),\r\n    ticks(\r\n        addMinutes(\r\n            convertTimeZone(\r\n                utcNow(),\r\n                'UTC',\r\n                'SE Asia Standard Time'\r\n            ),\r\n            20\r\n        )\r\n    )\r\n)"
+          "metadata": {
+            "operationMetadataId": "36253cae-619a-4d65-8d05-f5fb5123eb23"
           }
         },
         "Initialize_variable": {
-          "runAfter": {
-            "Filter_array_1": [
-              "Succeeded"
-            ]
-          },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
@@ -238,6 +254,14 @@
                 "value": "🔔 <b>NOTIFIKASI PR MERGE</b>"
               }
             ]
+          },
+          "runAfter": {
+            "Filter_array_1": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "b2fd2213-6f10-43da-8cf4-b76a5d4d834b"
           }
         }
       }

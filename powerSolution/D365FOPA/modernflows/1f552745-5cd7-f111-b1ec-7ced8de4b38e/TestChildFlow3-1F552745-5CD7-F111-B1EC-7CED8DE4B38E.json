@@ -1,0 +1,97 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_telegrambotip": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "sewing_sharedtelegrambotip_bed27"
+        },
+        "api": {
+          "name": "shared_telegrambotip"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "undefined",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Send_Message": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "e0107673-6897-4718-8d3e-d742e4be1b16"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "token": "8745942399:AAEM-JVh5pSGzWuz6L6t4_qR3s-QzyHKSFQ",
+              "body/chat_id": "1616136343",
+              "body/text": "Oke Floww 3",
+              "body/parse_mode": "HTML"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_telegrambotip",
+              "connectionName": "shared_telegrambotip",
+              "operationId": "SendMessage"
+            },
+            "authentication": {
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+              "type": "Raw"
+            }
+          }
+        },
+        "Respond_to_a_Power_App_or_flow": {
+          "runAfter": {
+            "Send_Message": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "Status",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "status": "Okeee"
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

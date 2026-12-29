@@ -2,14 +2,13 @@
   "properties": {
     "connectionReferences": {
       "shared_commondataserviceforapps": {
-        "impersonation": {},
-        "runtimeSource": "embedded",
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
         "connection": {
           "connectionReferenceLogicalName": "sewing_sharedcommondataserviceforapps_84281"
         },
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        }
+        "runtimeSource": "embedded"
       }
     },
     "definition": {
@@ -26,33 +25,21 @@
         }
       },
       "triggers": {
-        "Recurrence": {
-          "recurrence": {
-            "frequency": "Week",
-            "interval": "1",
-            "startTime": "2026-10-27T03:00:00Z",
-            "schedule": {
-              "weekDays": [
-                "Saturday"
-              ]
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
             }
           },
-          "evaluatedRecurrence": {
-            "frequency": "Week",
-            "interval": "1",
-            "startTime": "2026-10-27T03:00:00Z",
-            "schedule": {
-              "weekDays": [
-                "Saturday"
-              ]
-            }
-          },
-          "type": "Recurrence"
+          "conditions": []
         }
       },
       "actions": {
         "Perform_an_unbound_action_in_selected_environment": {
-          "runAfter": {},
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
@@ -63,11 +50,11 @@
             },
             "host": {
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "connectionName": "shared_commondataserviceforapps",
-              "operationId": "PerformUnboundActionWithOrganization"
-            },
-            "authentication": "@parameters('$authentication')"
-          }
+              "operationId": "PerformUnboundActionWithOrganization",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {}
         }
       }
     },

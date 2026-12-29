@@ -6,3 +6,9 @@ RootComponents:
   - '@type': 29
     '@id': '{14cf9199-cfd1-f111-b618-7ced8de4b38e}'
     '@behavior': 0
+  - '@type': 29
+    '@id': '{1f552745-5cd7-f111-b1ec-7ced8de4b38e}'
+    '@behavior': 0
+  - '@type': 29
+    '@id': '{6e89e18d-54d7-f111-b1ec-7ced8de4b38e}'
+    '@behavior': 0
